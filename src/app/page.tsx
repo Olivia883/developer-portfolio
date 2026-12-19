@@ -20,9 +20,9 @@ import Card, {
 } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import SectionHeading from "@/components/ui/SectionHeading";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-
 import { SITE_CONFIG } from "@/lib/constants";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const skillGroups = [
     {
@@ -114,125 +114,96 @@ const skillGroups = [
     },
 ];
 
+
 export default function HomePage() {
     return (
-        <main className="min-h-screen">
-            {/* Temporary header */}
-            <header className="border-b border-border">
-                <Container className="flex h-18 items-center justify-between">
-          <span className="text-2xl font-bold text-accent">
-            {SITE_CONFIG.initials}
-          </span>
-                    <ThemeToggle />
-                </Container>
-            </header>
+        <div className="flex min-h-screen flex-col">
+            <Navbar />
 
-            {/* Hero section */}
-            <section className="py-20 sm:py-28">
-                <Container>
-                    <Badge
-                        variant="outline"
-                        icon={<Code2 size={14} />}
-                        className="mb-8"
-                    >
-                        Developer Portfolio
-                    </Badge>
+            <main id="main-content" className="flex-1">
+                {/* Hero section */}
+                <section className="py-20 sm:py-28">
+                    <Container>
+                        <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                            {SITE_CONFIG.name}
+                        </h1>
 
-                    <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                        {SITE_CONFIG.name}
-                    </h1>
+                        <h2 className="mt-5 text-xl font-medium text-accent sm:text-2xl">
+                            {SITE_CONFIG.role}
+                        </h2>
 
-                    <h2 className="mt-5 text-xl font-medium text-accent sm:text-2xl">
-                        {SITE_CONFIG.role}
-                    </h2>
+                        <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+                            {SITE_CONFIG.introduction}
+                        </p>
 
-                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-                        {SITE_CONFIG.introduction}
-                    </p>
+                        <div className="mt-10 flex flex-wrap gap-4">
+                            <Button
+                                variant="primary"
+                                size="lg"
+                                rightIcon={<ArrowRight size={18} />}
+                                disabled
+                            >
+                                View My Projects
+                            </Button>
 
-                    <div className="mt-10 flex flex-wrap gap-4">
-                        <Button
-                            variant="primary"
-                            size="lg"
-                            rightIcon={<ArrowRight size={18} />}
-                            disabled
-                        >
-                            View My Projects
-                        </Button>
+                            <Button
+                                variant="outline"
+                                size="lg"
+                                leftIcon={<FileText size={18} />}
+                                disabled
+                            >
+                                View Resume
+                            </Button>
+                        </div>
+                    </Container>
+                </section>
 
-                        <Button
-                            variant="outline"
-                            size="lg"
-                            leftIcon={<FileText size={18} />}
-                            disabled
-                        >
-                            View Resume
-                        </Button>
-                    </div>
-                </Container>
-            </section>
+                {/* Technical Skills section */}
+                <section
+                    className="border-t border-border py-16 sm:py-20"
+                    aria-labelledby="technical-skills">
+                    <Container>
+                        <SectionHeading
+                            id="technical-skills"
+                            title="Technical Skills"/>
 
-            {/* Technical skills */}
-            <section
-                className="border-t border-border py-16 sm:py-20"
-                aria-labelledby="technical-skills"
-            >
-                <Container>
-                    <SectionHeading
-                        id="technical-skills"
-                        title="Technical Skills"
-                    />
+                        <div className="grid gap-5 sm:grid-cols-2">
+                            {skillGroups.map((group) => {
+                                const Icon = group.icon;
+                                return (
+                                    <Card
+                                        key={group.title}
+                                        hoverable
+                                        className="h-full">
+                                        <CardHeader>
+                                            <Icon
+                                                size={28}
+                                                className="mb-3 text-accent"
+                                                aria-hidden="true"/>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
-                        {skillGroups.map((group) => {
-                            const Icon = group.icon;
+                                            <CardTitle>
+                                                {group.title}
+                                            </CardTitle>
+                                        </CardHeader>
 
-                            return (
-                                <Card
-                                    key={group.title}
-                                    hoverable
-                                    className="h-full"
-                                >
-                                    <CardHeader>
-                                        <Icon
-                                            size={28}
-                                            className="mb-3 text-accent"
-                                            aria-hidden="true"
-                                        />
+                                        <CardContent>
+                                            <div className="flex flex-wrap gap-2">
+                                                {group.skills.map((skill) => (
+                                                    <Badge key={skill}>
+                                                        {skill}
+                                                    </Badge>
+                                                ))}
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                );
+                            })}
+                        </div>
+                    </Container>
+                </section>
+            </main>
 
-                                        <CardTitle>
-                                            {group.title}
-                                        </CardTitle>
-                                    </CardHeader>
-
-                                    <CardContent>
-                                        <div className="flex flex-wrap gap-2">
-                                            {group.skills.map((skill) => (
-                                                <Badge key={skill}>
-                                                    {skill}
-                                                </Badge>
-                                            ))}
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            );
-                        })}
-                    </div>
-                </Container>
-            </section>
-
-            {/* Temporary footer */}
-            <footer className="border-t border-border py-6">
-                <Container className="flex flex-col gap-2 text-sm text-muted sm:flex-row sm:justify-between">
-          <span>
-            © {new Date().getFullYear()} {SITE_CONFIG.name}
-          </span>
-
-                    <span>
-            Built with Next.js &amp; TypeScript
-          </span>
-                </Container>
-            </footer>
-        </main>
+            <Footer />
+        </div>
     );
 }
