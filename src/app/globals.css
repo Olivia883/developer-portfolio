@@ -1,53 +1,258 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   LIGHT THEME
+======================================== */
 :root {
+    color-scheme: light;
+
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --surface: #f1f5f9;
+    --surface-elevated: #ffffff;
+    --surface-hover: #e2e8f0;
+
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --accent: #0284c7;
+
+    --muted: #475569;
+    --muted-foreground: #64748b;
+    --border: #cbd5e1;
+    --ring: #2563eb;
+
+    --success: #15803d;
+    --warning: #b45309;
+    --error: #dc2626;
+
+    --shadow-card: 0 4px 16px rgb(15 23 42 / 0.06);
+    --shadow-elevated: 0 12px 32px rgb(15 23 42 / 0.10);
+
+    --font-sans-stack: Arial, Helvetica, sans-serif;
+    --font-mono-stack: "SFMono-Regular", Consolas, monospace;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+.dark {
+    color-scheme: dark;
+
     --background: #0b1120;
     --foreground: #f8fafc;
     --surface: #111827;
+    --surface-elevated: #172033;
+    --surface-hover: #1e293b;
+
     --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-foreground: #ffffff;
     --accent: #38bdf8;
+
     --muted: #94a3b8;
+    --muted-foreground: #94a3b8;
     --border: #26354b;
+    --ring: #38bdf8;
+
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --error: #f87171;
+
+    --shadow-card: 0 4px 16px rgb(0 0 0 / 0.18);
+    --shadow-elevated: 0 12px 32px rgb(0 0 0 / 0.30);
 }
 
+/* ========================================
+   TAILWIND DESIGN TOKENS
+======================================== */
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-surface: var(--surface);
+    --color-surface-elevated: var(--surface-elevated);
+    --color-surface-hover: var(--surface-hover);
+
     --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-foreground: var(--primary-foreground);
     --color-accent: var(--accent);
+
     --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
     --color-border: var(--border);
+    --color-ring: var(--ring);
+
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-error: var(--error);
+
+    --font-sans: var(--font-sans-stack);
+    --font-mono: var(--font-mono-stack);
+
+    --shadow-card: var(--shadow-card);
+    --shadow-elevated: var(--shadow-elevated);
 }
 
+/* ========================================
+   GLOBAL BASE STYLES
+======================================== */
 * {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
 }
 
 body {
+    min-height: 100vh;
     margin: 0;
     background: var(--background);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans-stack);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease,
+    color 200ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
 }
 
 ::selection {
-    background: #2563eb;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--primary-foreground);
 }
 
+/* ========================================
+   ACCESSIBILITY
+======================================== */
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring);
     outline-offset: 4px;
 }
 
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ========================================
+   REUSABLE VISUAL STYLES
+======================================== */
+.gradient-text {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.glass-surface {
+    background: color-mix(
+        in srgb,
+        var(--background) 85%,
+        transparent
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.grid-background {
+    background-image:
+        linear-gradient(
+            to right,
+            var(--border) 1px,
+            transparent 1px
+            ),
+        linear-gradient(
+            to bottom,
+            var(--border) 1px,
+            transparent 1px
+            );
+    background-size: 48px 48px;
+}
+
+.card-hover {
+    transition: transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (hover: hover) {
+    .card-hover:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: var(--shadow-elevated);
+    }
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

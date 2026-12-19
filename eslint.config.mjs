@@ -5,7 +5,16 @@ import nextTypeScript from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
     ...nextVitals,
     ...nextTypeScript,
-
+    {
+        rules: {
+            "@typescript-eslint/no-unused-vars": [
+                "warn",
+                {
+                    ignoreRestSiblings: true,
+                },
+            ],
+        },
+    },
     globalIgnores([
         ".next/**",
         "out/**",
