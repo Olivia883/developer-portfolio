@@ -242,7 +242,7 @@ img, video {
 }
 
 /* ========================================
-   REDUCED MOTION
+   REDUCED MOTION PREFERENCE
 ======================================== */
 @media (prefers-reduced-motion: reduce) {
     html {
