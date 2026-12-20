@@ -10,9 +10,7 @@ export const SITE_CONFIG = {
     introduction:
         "Passionate about software engineering, full-stack development, artificial intelligence, and cybersecurity. Explore my projects and technical interests.",
 
-    url:
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        "http://localhost:3000",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
     locale: "en_US",
     language: "en",
@@ -21,14 +19,14 @@ export const SITE_CONFIG = {
         {
             university: "Sonoma State University",
             degree: "Computer Science",
-            level: "Bachelor Of Science",
+            level: "Bachelor of Science",
             status: "Completed",
             current: false,
         },
         {
             university: "San Jose State University",
             degree: "Software Engineering",
-            level: "Master Of Science",
+            level: "Master of Science",
             status: "In Progress",
             current: true,
         },
@@ -38,16 +36,21 @@ export const SITE_CONFIG = {
         github: "https://github.com/Olivia883",
         linkedin: "https://www.linkedin.com/in/olivia-hunter-13901b325/",
         email: "olhunter03@gmail.com",
-        resume: "/resume/Resume.pdf",
+        resume: "/resume/resume.pdf",
     },
 
     keywords: [
         "Olivia Hunter",
-        "Software Engineering / Development",
+        "Software Engineering",
+        "Software Development",
         "Full-Stack Development",
         "Artificial Intelligence",
+        "Machine Learning",
+        "Cybersecurity",
         "Web Development",
         "Developer Portfolio",
+        "Next.js",
+        "TypeScript",
         "React",
     ],
 } as const;
@@ -85,17 +88,8 @@ export const PROJECT_CATEGORIES = [
     "Backend",
     "Artificial Intelligence",
     "Machine Learning",
+    "Cybersecurity",
     "Mobile Development",
     "Web Development",
     "Software Engineering",
-] as const;
-
-export const BLOG_CATEGORIES = [
-    "All",
-    "Software Engineering",
-    "Web Development",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Programming",
-    "Development Tools",
 ] as const;

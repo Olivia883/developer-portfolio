@@ -1,3 +1,4 @@
+
 /* ========================================
    NAVIGATION
 ======================================== */
@@ -153,48 +154,6 @@ export interface Education {
 }
 
 /* ========================================
-   TECHNICAL BLOG
-======================================== */
-export type BlogCategory =
-    | "Software Engineering"
-    | "Web Development"
-    | "Artificial Intelligence"
-    | "Machine Learning"
-    | "Programming"
-    | "Development Tools";
-
-export interface BlogFrontmatter {
-    title: string;
-    description: string;
-    date: string;
-    updatedDate?: string;
-
-    author: string;
-    category: BlogCategory;
-    tags: string[];
-
-    image?: string;
-    imageAlt?: string;
-    featured?: boolean;
-    published: boolean;
-}
-
-export interface BlogPost extends BlogFrontmatter {
-    slug: string;
-    readingTime: string;
-}
-
-export interface BlogPostContent extends BlogPost {
-    content: string;
-}
-
-export interface TableOfContentsItem {
-    id: string;
-    title: string;
-    level: number;
-}
-
-/* ========================================
    CONTACT FORM
 ======================================== */
 export interface ContactFormData {
@@ -202,23 +161,19 @@ export interface ContactFormData {
     email: string;
     subject: string;
     message: string;
+    website?: string;
 }
 
 export interface ContactResponse {
     success: boolean;
     message: string;
-    errors?: Partial<
-        Record<keyof ContactFormData, string[]>
-    >;
+    errors?: Partial<Record<keyof ContactFormData, string[]>>;
 }
 
 /* ========================================
    SHARED UI TYPES
 ======================================== */
-export type ComponentSize =
-    | "sm"
-    | "md"
-    | "lg";
+export type ComponentSize = "sm" | "md" | "lg";
 
 export type ButtonVariant =
     | "primary"
@@ -235,14 +190,6 @@ export type BadgeVariant =
     | "warning"
     | "error";
 
-export type ContainerSize =
-    | "sm"
-    | "md"
-    | "lg"
-    | "xl"
-    | "full";
+export type ContainerSize = "sm" | "md" | "lg" | "xl" | "full";
 
-export type ThemeMode =
-    | "light"
-    | "dark"
-    | "system";
+export type ThemeMode = "light" | "dark" | "system";
