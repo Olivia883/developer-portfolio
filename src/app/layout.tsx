@@ -34,9 +34,10 @@ export const metadata: Metadata = {
         description: SITE_CONFIG.description,
     },
     twitter: {
-        card: "summary",
+        card: "summary_large_image",
         title: SITE_CONFIG.title,
         description: SITE_CONFIG.description,
+        images: ["/opengraph-image"],
     },
     formatDetection: {
         telephone: false,
@@ -54,8 +55,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <html
             lang={SITE_CONFIG.language}
             suppressHydrationWarning
-            data-scroll-behavior="smooth"
-        >
+            data-scroll-behavior="smooth">
         <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
             <a
