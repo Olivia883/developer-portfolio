@@ -4,6 +4,8 @@ import { SITE_CONFIG } from "@/lib/constants";
 /* ========================================
    SEARCH ENGINE CRAWLER CONFIGURATION
 ======================================== */
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
     const baseUrl = SITE_CONFIG.url.replace(/\/+$/, "");
 
@@ -11,7 +13,6 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: "*",
             allow: "/",
-            disallow: "/api/",
         },
         sitemap: `${baseUrl}/sitemap.xml`,
     };

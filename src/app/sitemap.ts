@@ -5,42 +5,44 @@ import { projects } from "@/data/projects";
 /* ========================================
    WEBSITE SITEMAP
 ======================================== */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = SITE_CONFIG.url.replace(/\/+$/, "");
 
     const staticPages: MetadataRoute.Sitemap = [
         {
-            url: baseUrl,
+            url: `${baseUrl}/`,
             changeFrequency: "monthly",
             priority: 1.0,
         },
         {
-            url: `${baseUrl}${ROUTES.about}`,
+            url: `${baseUrl}${ROUTES.about}/`,
             changeFrequency: "monthly",
             priority: 0.9,
         },
         {
-            url: `${baseUrl}${ROUTES.projects}`,
+            url: `${baseUrl}${ROUTES.projects}/`,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
-            url: `${baseUrl}${ROUTES.skills}`,
+            url: `${baseUrl}${ROUTES.skills}/`,
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
-            url: `${baseUrl}${ROUTES.experience}`,
+            url: `${baseUrl}${ROUTES.experience}/`,
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
-            url: `${baseUrl}${ROUTES.resume}`,
+            url: `${baseUrl}${ROUTES.resume}/`,
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
-            url: `${baseUrl}${ROUTES.contact}`,
+            url: `${baseUrl}${ROUTES.contact}/`,
             changeFrequency: "yearly",
             priority: 0.7,
         },
@@ -48,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const projectPages: MetadataRoute.Sitemap = projects.map(
         (project) => ({
-            url: `${baseUrl}${ROUTES.projects}/${project.slug}`,
+            url: `${baseUrl}${ROUTES.projects}/${project.slug}/`,
             changeFrequency: "monthly",
             priority: project.featured ? 0.8 : 0.7,
         })
