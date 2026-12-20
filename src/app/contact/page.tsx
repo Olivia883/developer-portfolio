@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
-import {
-    Mail,
-    ArrowRight,
-    ExternalLink,
-} from "lucide-react";
+import { Mail, ArrowRight, ExternalLink } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-
+import ContactForm from "@/components/contact/ContactForm";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
     title: "Contact",
     description:
-        "Connect with Olivia Hunter regarding software engineering opportunities, professional networking, and project collaborations.",
+        "Connect with Olivia Hunter regarding software engineering opportunities.",
 };
 
 export default function ContactPage() {
@@ -90,11 +85,10 @@ export default function ContactPage() {
                                 <Card
                                     key={method.id}
                                     hoverable
-                                    className="flex h-full flex-col">
+                                    className="flex h-full flex-col"
+                                >
                                     <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-accent">
-                                        <Icon
-                                            size={27}
-                                            aria-hidden="true"/>
+                                        <Icon size={27} aria-hidden="true" />
                                     </div>
 
                                     <h3 className="text-xl font-semibold text-foreground">
@@ -111,30 +105,16 @@ export default function ContactPage() {
 
                                     <a
                                         href={method.href}
-                                        target={
-                                            method.external
-                                                ? "_blank"
-                                                : undefined
-                                        }
-                                        rel={
-                                            method.external
-                                                ? "noopener noreferrer"
-                                                : undefined
-                                        }
+                                        target={method.external ? "_blank" : undefined}
+                                        rel={method.external ? "noopener noreferrer" : undefined}
                                         className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-foreground"
                                     >
                                         {method.action}
 
                                         {method.external ? (
-                                            <ExternalLink
-                                                size={16}
-                                                aria-hidden="true"
-                                            />
+                                            <ExternalLink size={16} aria-hidden="true" />
                                         ) : (
-                                            <ArrowRight
-                                                size={16}
-                                                aria-hidden="true"
-                                            />
+                                            <ArrowRight size={16} aria-hidden="true" />
                                         )}
 
                                         {method.external && (
@@ -149,45 +129,13 @@ export default function ContactPage() {
                     </div>
                 </section>
 
-                {/* Contact call to action */}
+                {/* Contact form */}
                 <section
                     className="mt-16"
-                    aria-labelledby="lets-connect"
-                >
-                    <Card padding="lg">
-                        <div className="flex flex-col items-center py-5 text-center">
-                            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-accent">
-                                <Mail
-                                    size={30}
-                                    aria-hidden="true"
-                                />
-                            </div>
-
-                            <h2
-                                id="lets-connect"
-                                className="text-2xl font-semibold text-foreground"
-                            >
-                                Let&apos;s Connect
-                            </h2>
-
-                            <p className="mt-4 max-w-xl leading-relaxed text-muted">
-                                I welcome opportunities to connect with
-                                software engineers, recruiters, and
-                                technology professionals.
-                            </p>
-
-                            {email && (
-                                <Button
-                                    href={`mailto:${email}`}
-                                    variant="primary"
-                                    leftIcon={<Mail size={18} />}
-                                    className="mt-7"
-                                >
-                                    Send Me an Email
-                                </Button>
-                            )}
-                        </div>
-                    </Card>
+                    aria-labelledby="contact-form-heading">
+                    <div className="mx-auto max-w-3xl">
+                        <ContactForm />
+                    </div>
                 </section>
             </Container>
         </div>
