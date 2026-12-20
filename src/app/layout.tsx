@@ -4,34 +4,27 @@ import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ThemeProvider from "@/components/ui/ThemeProvider";
-
 import { SITE_CONFIG } from "@/lib/constants";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_CONFIG.url),
-
     title: {
         default: SITE_CONFIG.title,
         template: `%s | ${SITE_CONFIG.name}`,
     },
-
     description: SITE_CONFIG.description,
     keywords: [...SITE_CONFIG.keywords],
-
     authors: [{ name: SITE_CONFIG.name }],
     creator: SITE_CONFIG.name,
     publisher: SITE_CONFIG.name,
-
     applicationName: "Developer Portfolio",
     category: "Technology",
-
     robots: {
         index: true,
         follow: true,
     },
-
     openGraph: {
         type: "website",
         locale: SITE_CONFIG.locale,
@@ -40,13 +33,11 @@ export const metadata: Metadata = {
         title: SITE_CONFIG.title,
         description: SITE_CONFIG.description,
     },
-
     twitter: {
         card: "summary",
         title: SITE_CONFIG.title,
         description: SITE_CONFIG.description,
     },
-
     formatDetection: {
         telephone: false,
         address: false,
@@ -62,7 +53,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
     return (
         <html
             lang={SITE_CONFIG.language}
-            suppressHydrationWarning>
+            suppressHydrationWarning
+            data-scroll-behavior="smooth"
+        >
         <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
             <a
@@ -74,7 +67,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
             <div className="flex min-h-screen flex-col">
                 <Navbar />
-
                 <main
                     id="main-content"
                     tabIndex={-1}

@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
     role: "Software Engineering Graduate Student",
 
     description:
-        "Personal software engineering portfolio and technical blog of Olivia Hunter.",
+        "Personal software engineering portfolio of Olivia Hunter, showcasing projects, technical skills, education, and experience.",
 
     introduction:
         "Passionate about software engineering, full-stack development, artificial intelligence, and cybersecurity. Explore my projects and technical interests.",
@@ -55,7 +55,6 @@ export const SITE_CONFIG = {
 export const SITE_LIMITS = {
     featuredProjects: 3,
     projectsPerPage: 9,
-    blogPostsPerPage: 6,
     contactNameMaxLength: 100,
     contactEmailMaxLength: 254,
     contactSubjectMaxLength: 150,

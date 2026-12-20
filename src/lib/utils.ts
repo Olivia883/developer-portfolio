@@ -10,7 +10,7 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 /**
- * Formats a date for blog posts and project metadata.
+ * Formats a date for portfolio content and project metadata.
  */
 export function formatDate(date: string | Date): string {
     const value = new Date(date);
