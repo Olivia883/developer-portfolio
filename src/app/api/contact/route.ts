@@ -1,28 +1,170 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { createHash } from "node:crypto";
+import { isIP } from "node:net";
 
 import { contactFormSchema } from "@/lib/validation";
+import { checkContactRateLimit } from "@/lib/rate-limit";
 import type { ContactResponse } from "@/types";
 
 export const runtime = "nodejs";
 
 const MAX_REQUEST_SIZE = 32 * 1024;
 
-function respond(data: ContactResponse, status: number) {
+class RequestTooLargeError extends Error {}
+
+/* ========================================
+   RESPONSE HANDLING
+======================================== */
+function respond(
+    data: ContactResponse,
+    status: number,
+    extraHeaders: Record<string, string> = {}
+) {
     return NextResponse.json(data, {
         status,
         headers: {
             "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            ...extraHeaders,
         },
     });
 }
 
+/* ========================================
+   ORIGIN VERIFICATION
+======================================== */
+function isAllowedOrigin(request: NextRequest): boolean {
+    const origin = request.headers.get("origin");
+    const fetchSite = request.headers.get("sec-fetch-site");
+
+    if (fetchSite === "cross-site") {
+        return false;
+    }
+
+    // Permit non-browser requests for API testing.
+    // All other security checks still apply.
+    if (!origin) {
+        return true;
+    }
+
+    const allowedOrigins = new Set<string>();
+
+    if (process.env.NODE_ENV === "development") {
+        allowedOrigins.add("http://localhost:3000");
+        allowedOrigins.add("http://127.0.0.1:3000");
+    }
+
+    const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+    if (configuredUrl) {
+        try {
+            allowedOrigins.add(new URL(configuredUrl).origin);
+        } catch {
+            return false;
+        }
+    }
+
+    const deploymentUrl = process.env.VERCEL_URL;
+
+    if (deploymentUrl) {
+        allowedOrigins.add(`https://${deploymentUrl}`);
+    }
+
+    return allowedOrigins.has(origin);
+}
+
+/* ========================================
+   CLIENT IDENTIFICATION
+======================================== */
+function getClientIdentifier(request: NextRequest): string {
+    // Only use the platform forwarding header on Vercel.
+    const forwarded = process.env.VERCEL === "1"
+        ? request.headers.get("x-vercel-forwarded-for")
+        : null;
+
+    const candidate = forwarded?.split(",")[0]?.trim();
+
+    const address =
+        candidate && isIP(candidate)
+            ? candidate
+            : "unknown-client";
+
+    return createHash("sha256")
+        .update(address)
+        .digest("hex");
+}
+
+/* ========================================
+   REQUEST BODY PROTECTION
+======================================== */
+async function readRequestBody(
+    request: NextRequest
+): Promise<unknown> {
+    const reader = request.body?.getReader();
+
+    if (!reader) {
+        throw new Error("Missing request body.");
+    }
+
+    const decoder = new TextDecoder("utf-8", {
+        fatal: true,
+    });
+
+    let size = 0;
+    let rawBody = "";
+
+    try {
+        while (true) {
+            const { done, value } = await reader.read();
+
+            if (done) break;
+
+            size += value.byteLength;
+
+            if (size > MAX_REQUEST_SIZE) {
+                await reader.cancel().catch(() => undefined);
+                throw new RequestTooLargeError();
+            }
+
+            rawBody += decoder.decode(value, {
+                stream: true,
+            });
+        }
+
+        rawBody += decoder.decode();
+
+        return JSON.parse(rawBody);
+    } finally {
+        reader.releaseLock();
+    }
+}
+
+/* ========================================
+   CONTACT API
+======================================== */
 export async function POST(request: NextRequest) {
     try {
-        const contentType = request.headers.get("content-type") ?? "";
+        // Verify request origin.
+        if (!isAllowedOrigin(request)) {
+            return respond(
+                {
+                    success: false,
+                    message: "Request origin is not allowed.",
+                },
+                403
+            );
+        }
 
-        if (!contentType.toLowerCase().startsWith("application/json")) {
+        // Verify content type.
+        const contentType = request.headers
+            .get("content-type")
+            ?.split(";")[0]
+            ?.trim()
+            .toLowerCase();
+
+        if (contentType !== "application/json") {
             return respond(
                 {
                     success: false,
@@ -32,9 +174,23 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        // Reject oversized requests.
         const contentLength = Number(
             request.headers.get("content-length") ?? 0
         );
+
+        if (
+            !Number.isSafeInteger(contentLength) ||
+            contentLength < 0
+        ) {
+            return respond(
+                {
+                    success: false,
+                    message: "Invalid request length.",
+                },
+                400
+            );
+        }
 
         if (contentLength > MAX_REQUEST_SIZE) {
             return respond(
@@ -46,13 +202,33 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        // Apply built-in rate limiting.
+        const rateLimit = checkContactRateLimit(
+            getClientIdentifier(request)
+        );
+
+        if (!rateLimit.success) {
+            return respond(
+                {
+                    success: false,
+                    message:
+                        "Too many requests. Please wait before trying again.",
+                    retryAfter: rateLimit.retryAfter,
+                },
+                429,
+                {
+                    "Retry-After": String(rateLimit.retryAfter),
+                }
+            );
+        }
+
         // Read and parse the request body.
         let body: unknown;
 
         try {
-            const rawBody = await request.text();
-
-            if (new TextEncoder().encode(rawBody).length > MAX_REQUEST_SIZE) {
+            body = await readRequestBody(request);
+        } catch (error) {
+            if (error instanceof RequestTooLargeError) {
                 return respond(
                     {
                         success: false,
@@ -62,8 +238,6 @@ export async function POST(request: NextRequest) {
                 );
             }
 
-            body = JSON.parse(rawBody);
-        } catch {
             return respond(
                 {
                     success: false,
@@ -73,29 +247,33 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Validate all submitted fields on the server.
+        // Validate all submitted information.
         const validation = contactFormSchema.safeParse(body);
-
         if (!validation.success) {
             return respond(
                 {
                     success: false,
                     message: "Please review your contact information.",
-                    errors: z.flattenError(validation.error).fieldErrors,
+                    errors: z.flattenError(
+                        validation.error
+                    ).fieldErrors,
                 },
                 400
             );
         }
 
-        const { name, email, subject, message } = validation.data;
+        const { name, email, subject, message } =
+            validation.data;
 
-        // Read private server-side environment variables.
+        // Read private server-side configuration.
         const apiKey = process.env.RESEND_API_KEY?.trim();
         const contactEmail = process.env.CONTACT_EMAIL?.trim();
         const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim();
 
         if (!apiKey || !contactEmail || !fromEmail) {
-            console.error("Contact API: Missing email configuration.");
+            console.error(
+                "Contact API: Missing email configuration."
+            );
 
             return respond(
                 {
@@ -109,12 +287,12 @@ export async function POST(request: NextRequest) {
 
         const resend = new Resend(apiKey);
 
-        // Send the message using a trusted sender address.
+        // Send the portfolio inquiry.
         const { data, error } = await resend.emails.send({
             from: fromEmail,
             to: [contactEmail],
             replyTo: email,
-            subject: `Portfolio Inquiry: ${subject.replace(/[\r\n]+/g, " ")}`,
+            subject: `Portfolio Inquiry: ${subject}`,
             text: [
                 "New Developer Portfolio Inquiry",
                 "",
@@ -146,15 +324,19 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        // Successful submission.
         return respond(
             {
                 success: true,
-                message: "Your message has been submitted successfully.",
+                message:
+                    "Your message has been submitted successfully.",
             },
             200
         );
     } catch {
-        console.error("Contact API: Unexpected server error.");
+        console.error(
+            "Contact API: Unexpected server error."
+        );
 
         return respond(
             {
