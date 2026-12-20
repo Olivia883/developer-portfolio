@@ -38,7 +38,7 @@ export const SITE_CONFIG = {
         github: "https://github.com/Olivia883",
         linkedin: "https://www.linkedin.com/in/olivia-hunter-13901b325/",
         email: "olhunter03@gmail.com",
-        resume: "/resume/resume.pdf",
+        resume: "/resume/Resume.pdf",
     },
 
     keywords: [
