@@ -268,21 +268,43 @@ Additional infrastructure-level protection may be appropriate for production dep
 
 Environment variables containing private credentials must remain outside version control.
 
-## Deployment
+### Production Deployment Verification
 
-The application is designed for deployment on Vercel using its Next.js integration.
+The initial successful production deployment completed on December 20, 2026.
 
-Planned deployment process:
+#### Initial Production Deployment
 
-1. Publish the repository to GitHub.
-2. Import the repository into Vercel.
-3. Configure production environment variables.
-4. Set the public website URL.
-5. Configure an authorized email sender.
-6. Deploy the application.
-7. Verify public routes, metadata, and contact form functionality.
+| Deployment Metric | Recorded Result |
+|---|---|
+| Commit | `9e29fde` |
+| Workflow run | #1 |
+| Build job | Successful |
+| Deployment job | Successful |
+| Total jobs passed | 2 of 2 |
+| Build job duration | 38 seconds |
+| Deployment job duration | 11 seconds |
+| Total workflow duration | 1 minute, 12 seconds |
+| Deployment artifact | Generated successfully |
 
-The application requires server-side functionality for its contact API and is not intended for static-only export.
+The initial deployment produced non-blocking GitHub Actions runtime deprecation warnings. Workflow action versions were subsequently updated to improve runtime compatibility.
+
+#### Updated Production Deployment
+
+The deployment following the GitHub Actions runtime compatibility update also completed successfully.
+
+| Updated Deployment Metric | Recorded Result |
+|---|---|
+| Commit | `29a33d3` |
+| Workflow run | #2 |
+| Deployment status | Successful |
+| Total workflow duration | 1 minute, 10 seconds |
+| Deployment branch | `github-pages` |
+
+Both production workflow runs ultimately completed successfully, confirming that the automated build and deployment pipeline is operational.
+
+These measurements represent recorded deployment results and may vary between future workflow runs.
+
+Current deployment results are available through the [GitHub Actions Workflow History](https://github.com/Olivia883/developer-portfolio/actions).
 
 ## Author
 
