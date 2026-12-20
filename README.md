@@ -22,7 +22,7 @@ The repository preserves the original full-stack implementation while maintainin
 
 **Repository:** [github.com/Olivia883/developer-portfolio](https://github.com/Olivia883/developer-portfolio)
 
-**Deployment Status:** Successfully deployed
+**Deployment Status:** Successfully Deployed
 
 **Hosting Platform:** GitHub Pages
 
