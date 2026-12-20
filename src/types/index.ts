@@ -152,6 +152,7 @@ export interface Education {
     institutionUrl?: string;
 }
 
+
 /* ========================================
    CONTACT FORM
 ======================================== */
@@ -167,6 +168,18 @@ export interface ContactResponse {
     success: boolean;
     message: string;
     errors?: Partial<Record<keyof ContactFormData, string[]>>;
+    retryAfter?: number;
+}
+
+export type ContactSubmissionStatus =
+    | "idle"
+    | "submitting"
+    | "success"
+    | "error";
+
+export interface ContactSubmissionState {
+    status: ContactSubmissionStatus;
+    message: string;
 }
 
 /* ========================================
