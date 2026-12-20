@@ -1,3 +1,12 @@
+/* ========================================
+   WEBSITE CONFIGURATION
+======================================== */
+export const BASE_PATH = "/developer-portfolio";
+
+export function assetPath(path: string): string {
+    return `${BASE_PATH}/${path.replace(/^\/+/, "")}`;
+}
+
 export const SITE_CONFIG = {
     name: "Olivia Hunter",
     initials: "OH",
@@ -10,7 +19,7 @@ export const SITE_CONFIG = {
     introduction:
         "Passionate about software engineering, full-stack development, artificial intelligence, and cybersecurity. Explore my projects and technical interests.",
 
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: "https://olivia883.github.io/developer-portfolio",
 
     locale: "en_US",
     language: "en",
@@ -36,7 +45,7 @@ export const SITE_CONFIG = {
         github: "https://github.com/Olivia883",
         linkedin: "https://www.linkedin.com/in/olivia-hunter-13901b325/",
         email: "olhunter03@gmail.com",
-        resume: "/resume/resume.pdf",
+        resume: assetPath("/resume/resume.pdf"),
     },
 
     keywords: [
@@ -55,6 +64,9 @@ export const SITE_CONFIG = {
     ],
 } as const;
 
+/* ========================================
+   WEBSITE LIMITS
+======================================== */
 export const SITE_LIMITS = {
     featuredProjects: 3,
     projectsPerPage: 9,
@@ -65,12 +77,18 @@ export const SITE_LIMITS = {
     contactMessageMaxLength: 3000,
 } as const;
 
+/* ========================================
+   THEME CONFIGURATION
+======================================== */
 export const THEME_CONFIG = {
     defaultTheme: "dark",
     enableSystem: true,
     storageKey: "developer-portfolio-theme",
 } as const;
 
+/* ========================================
+   WEBSITE ROUTES
+======================================== */
 export const ROUTES = {
     home: "/",
     about: "/about",
@@ -81,6 +99,9 @@ export const ROUTES = {
     contact: "/contact",
 } as const;
 
+/* ========================================
+   PROJECT CATEGORIES
+======================================== */
 export const PROJECT_CATEGORIES = [
     "All",
     "Full-Stack",
